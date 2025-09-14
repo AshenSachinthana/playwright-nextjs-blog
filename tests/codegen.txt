@@ -1,0 +1,84 @@
+
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://nextjs-project-khaki.vercel.app/');
+  await page.getByRole('link', { name: 'BeBLOGGER' }).click();
+  await page.getByRole('heading', { name: 'Welcome to BeBLOGGER' }).click();
+  await page.getByRole('heading', { name: 'Lorem, ipsum dolor sit amet' }).click();
+  await page.getByText('djbdiduheihiehiue Read More hellowelcone Read More adminadmin123@gmail.').click();
+  await page.getByText('djbdiduheihiehiue Read More hellowelcone Read More adminadmin123@gmail.').click();
+  await page.getByRole('link', { name: 'Register' }).click();
+  await page.getByRole('textbox', { name: 'Enter Name' }).click();
+  await page.getByRole('textbox', { name: 'Enter Name' }).fill('new register');
+  await page.getByRole('textbox', { name: 'Enter Email' }).click();
+  await page.getByRole('textbox', { name: 'Enter Email' }).fill('adct@g.c');
+  await page.getByRole('textbox', { name: 'Enter Password' }).click();
+  await page.getByRole('textbox', { name: 'Enter Password' }).fill('123456');
+  page.once('dialog', dialog => {
+    console.log(`Dialog message: ${dialog.message()}`);
+    dialog.dismiss().catch(() => {});
+  });
+  await page.getByRole('button', { name: 'Submit' }).click();
+  page.once('dialog', dialog => {
+    console.log(`Dialog message: ${dialog.message()}`);
+    dialog.dismiss().catch(() => {});
+  });
+  await page.getByRole('button', { name: 'Submit' }).click();
+  await page.getByRole('textbox', { name: 'Enter Email' }).click();
+  await page.getByRole('textbox', { name: 'Enter Email' }).fill('adct@g.com');
+  page.once('dialog', dialog => {
+    console.log(`Dialog message: ${dialog.message()}`);
+    dialog.dismiss().catch(() => {});
+  });
+  await page.getByRole('button', { name: 'Submit' }).click();
+  await page.getByRole('link', { name: 'Post-Blog' }).click();
+  await page.getByRole('textbox', { name: 'Enter Title' }).click();
+  await page.getByRole('textbox', { name: 'Enter Title' }).fill('sss');
+  await page.getByRole('textbox', { name: 'Enter Desc' }).click();
+  await page.getByRole('textbox', { name: 'Enter Desc' }).fill('sss');
+  await page.getByText('Enter Image:').click();
+  await page.getByRole('button', { name: 'Choose File' }).click();
+  await page.getByRole('button', { name: 'Choose File' }).setInputFiles('cf550281-55dd-4ee5-b19f-7edb215bc9a5.png');
+  page.once('dialog', dialog => {
+    console.log(`Dialog message: ${dialog.message()}`);
+    dialog.dismiss().catch(() => {});
+  });
+  await page.getByRole('button', { name: 'Submit' }).click();
+  await page.goto('https://nextjs-project-khaki.vercel.app/');
+  await page.getByRole('img', { name: 'sss' }).click();
+  await page.getByRole('heading', { name: 'sss' }).click();
+  await page.getByRole('link', { name: 'Read More' }).first().click();
+  await page.getByRole('textbox', { name: 'Write Message' }).click();
+  await page.getByRole('textbox', { name: 'Write Message' }).fill('hh');
+  page.once('dialog', dialog => {
+    console.log(`Dialog message: ${dialog.message()}`);
+    dialog.dismiss().catch(() => {});
+  });
+  await page.getByRole('button', { name: 'Message Now' }).click();
+  await page.getByText('hh').click();
+  await page.locator('small').filter({ hasText: /^Sun Sep 14 2025$/ }).click();
+  await page.getByRole('button', { name: 'Logout' }).click();
+  await page.getByRole('textbox', { name: 'Enter Email' }).click();
+  await page.getByRole('textbox', { name: 'Enter Email' }).fill('abc@abc.com');
+  await page.locator('div').filter({ hasText: /^Password:$/ }).click();
+  await page.getByRole('textbox', { name: 'Enter Password' }).fill('12345678');
+  page.once('dialog', dialog => {
+    console.log(`Dialog message: ${dialog.message()}`);
+    dialog.dismiss().catch(() => {});
+  });
+  await page.getByRole('button', { name: 'Submit' }).click();
+  page.once('dialog', dialog => {
+    console.log(`Dialog message: ${dialog.message()}`);
+    dialog.dismiss().catch(() => {});
+  });
+  await page.getByRole('button', { name: 'Submit' }).click();
+  await page.getByRole('textbox', { name: 'Enter Password' }).click();
+  await page.getByRole('textbox', { name: 'Enter Password' }).fill('123456');
+  page.once('dialog', dialog => {
+    console.log(`Dialog message: ${dialog.message()}`);
+    dialog.dismiss().catch(() => {});
+  });
+  await page.getByRole('button', { name: 'Submit' }).click();
+  await page.getByRole('link', { name: 'BeBLOGGER' }).click();
+});
